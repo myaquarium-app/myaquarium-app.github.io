@@ -23,6 +23,12 @@ jobs:
           test -s site/index.html
           test -s site/app/index.html
           test -s site/legal/privacy.html
+          cd site/app
+          cp i18n.js i18n-v98.js
+          sed -i 's/i18n[.]js/i18n-v98.js/g' index.html
+          cp index.html start.html
+          sed -i "s/v97/v98/g; s|'./i18n.js'|'./i18n-v98.js','./start.html'|g; s/c.addAll(FILES)/c.addAll(FILES.map(path=>new Request(path,{cache:'reload'})))/" sw.js
+          node --check sw.js
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
