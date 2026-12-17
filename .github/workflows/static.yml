@@ -23,6 +23,18 @@ jobs:
           test -s site/index.html
           test -s site/app/index.html
           test -s site/legal/privacy.html
+          sed -i 's|<head>|<head><meta name="google-site-verification" content="iVsBfGWFFwWVmhFJTI22n5iW0DdPxqz3ZA-0d3lvd9M" />|' site/index.html
+          grep -q google-site-verification site/index.html
+          cat > site/sitemap.xml <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>https://myaquarium-app.github.io/</loc></url>
+          <url><loc>https://myaquarium-app.github.io/en/</loc></url>
+          <url><loc>https://myaquarium-app.github.io/gear/</loc></url>
+          <url><loc>https://myaquarium-app.github.io/en/gear/</loc></url>
+          </urlset>
+          XML
+          echo 'Sitemap: https://myaquarium-app.github.io/sitemap.xml' >> site/robots.txt
           cd site/app
           cp i18n.js i18n-v98.js
           sed -i 's/i18n[.]js/i18n-v98.js/g' index.html
